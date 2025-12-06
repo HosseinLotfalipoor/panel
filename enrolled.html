@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کلاس‌های ثبت نام شده - کلاس یار</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue-50: #EFF6FF;
+            --blue-100: #DBEAFE;
+            --blue-200: #BFDBFE;
+            --blue-300: #93C5FD;
+            --blue-400: #60A5FA;
+            --blue-500: #3B82F6;
+            --blue-600: #2563EB;
+            --blue-700: #1D4ED8;
+            --blue-800: #1E40AF;
+            --blue-900: #1E3A8A;
+            --orange-500: #F97316;
+            --orange-600: #EA580C;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+            --success: #10B981;
+            --success-light: #D1FAE5;
+            --warning: #F59E0B;
+            --warning-light: #FEF3C7;
+            --error: #EF4444;
+            --error-light: #FEE2E2;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --transition: 300ms ease;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--blue-700), var(--blue-900));
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--white);
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--blue-600);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .logo-text span {
+            color: var(--blue-300);
+        }
+
+        .sidebar-profile {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-avatar-container {
+            position: relative;
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--blue-400);
+            background: var(--blue-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--blue-600);
+        }
+
+        .profile-status {
+            position: absolute;
+            bottom: 3px;
+            right: 3px;
+            width: 14px;
+            height: 14px;
+            background: var(--success);
+            border: 3px solid var(--blue-800);
+            border-radius: 50%;
+        }
+
+        .profile-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-role {
+            font-size: 0.75rem;
+            color: var(--blue-300);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            display: inline-block;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blue-400);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin: 0.25rem 0.75rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.8rem 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transform: translateX(-4px);
+        }
+
+        .nav-link.active {
+            background: var(--white);
+            color: var(--blue-700);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-badge {
+            margin-right: auto;
+            background: var(--orange-500);
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: var(--radius-full);
+        }
+
+        .nav-link.active .nav-badge {
+            background: var(--blue-600);
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .logout-btn:hover {
+            background: var(--error);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header */
+        .top-header {
+            background: var(--white);
+            padding: 0.875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-600);
+            cursor: pointer;
+        }
+
+        .search-box {
+            position: relative;
+            width: 350px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-full);
+            font-family: inherit;
+            font-size: 0.875rem;
+            background: var(--gray-50);
+            transition: all var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--blue-400);
+            background: var(--white);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .header-btn:hover {
+            background: var(--blue-100);
+            color: var(--blue-600);
+        }
+
+        .header-btn .badge {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 18px;
+            height: 18px;
+            background: var(--orange-500);
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--white);
+        }
+
+        .page-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header-enhanced {
+            background: linear-gradient(135deg, var(--blue-50) 0%, var(--white) 100%);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header-enhanced::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin: 0 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .page-title i {
+            color: var(--blue-600);
+            font-size: 1.75rem;
+        }
+
+        .page-header-subtitle {
+            font-size: 1rem;
+            color: var(--gray-600);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+
+        .breadcrumb-item {
+            color: var(--blue-600);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .breadcrumb-item:hover {
+            color: var(--blue-700);
+            text-decoration: underline;
+        }
+
+        .breadcrumb > i {
+            font-size: 0.7rem;
+            color: var(--gray-400);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(30%, -30%);
+        }
+
+        .stat-card.blue::before {
+            background: var(--blue-500);
+        }
+
+        .stat-card.green::before {
+            background: var(--success);
+        }
+
+        .stat-card.orange::before {
+            background: var(--orange-500);
+        }
+
+        .stat-card.purple::before {
+            background: #8B5CF6;
+        }
+
+        .stat-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-card.blue .stat-card-icon {
+            background: var(--blue-100);
+            color: var(--blue-600);
+        }
+
+        .stat-card.green .stat-card-icon {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .stat-card.orange .stat-card-icon {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .stat-card.purple .stat-card-icon {
+            background: #EDE9FE;
+            color: #8B5CF6;
+        }
+
+        .stat-card-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card-label {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.875rem;
+            background: var(--white);
+            transition: all var(--transition);
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--blue-400);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-right: auto;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .view-btn:hover {
+            background: var(--blue-50);
+            border-color: var(--blue-200);
+            color: var(--blue-600);
+        }
+
+        .view-btn.active {
+            background: var(--blue-600);
+            border-color: var(--blue-600);
+            color: var(--white);
+        }
+
+        /* Enrolled Classes Grid */
+        .enrolled-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .enrolled-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        /* Enrolled Card */
+        .enrolled-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: all var(--transition);
+        }
+
+        .enrolled-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .enrolled-grid.list-view .enrolled-card {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .enrolled-grid.list-view .enrolled-card:hover {
+            transform: translateX(-5px);
+        }
+
+        .enrolled-card-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .enrolled-grid.list-view .enrolled-card-image {
+            width: 280px;
+            height: auto;
+            min-height: 200px;
+            flex-shrink: 0;
+        }
+
+        .enrolled-card-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, transparent 50%);
+        }
+
+        .enrolled-card-image > i {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .enrolled-card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--blue-600);
+            padding: 0.4rem 0.875rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 2;
+        }
+
+        .enrolled-card-status {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.4rem 0.875rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .enrolled-card-status.active {
+            background: rgba(16, 185, 129, 0.9);
+            color: var(--white);
+        }
+
+        .enrolled-card-status.upcoming {
+            background: rgba(249, 115, 22, 0.9);
+            color: var(--white);
+        }
+
+        .enrolled-card-status.completed {
+            background: rgba(37, 99, 235, 0.9);
+            color: var(--white);
+        }
+
+        .enrolled-card-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .enrolled-grid.list-view .enrolled-card-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .enrolled-card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .enrolled-card-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .enrolled-card-instructor i {
+            color: var(--blue-500);
+        }
+
+        /* Progress Section */
+        .enrolled-card-progress {
+            margin-bottom: 1rem;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .progress-value {
+            font-size: 0.8rem;
+            color: var(--blue-600);
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-500), var(--blue-600));
+            border-radius: var(--radius-full);
+            transition: width 1s ease;
+        }
+
+        .progress-fill.completed {
+            background: linear-gradient(90deg, var(--success), #059669);
+        }
+
+        /* Class Info */
+        .enrolled-card-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+
+        .info-item i {
+            color: var(--blue-500);
+            font-size: 0.9rem;
+        }
+
+        /* Next Session */
+        .next-session {
+            background: var(--blue-50);
+            border-radius: var(--radius-md);
+            padding: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .next-session-label {
+            font-size: 0.7rem;
+            color: var(--blue-600);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.35rem;
+        }
+
+        .next-session-time {
+            font-size: 0.9rem;
+            color: var(--gray-800);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .next-session-time i {
+            color: var(--blue-500);
+        }
+
+        /* Card Actions */
+        .enrolled-card-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .enrolled-card-actions .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.25rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--blue-600);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-700);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--blue-600);
+            color: var(--blue-600);
+        }
+
+        .btn-outline:hover {
+            background: var(--blue-600);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .btn-warning:hover {
+            background: #D97706;
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 5rem;
+            color: var(--gray-300);
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            color: var(--gray-500);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .enrolled-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --sidebar-width: 0;
+            }
+            .sidebar {
+                transform: translateX(100%);
+                z-index: 1001;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .search-box {
+                width: 100%;
+                max-width: 250px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .enrolled-grid {
+                grid-template-columns: 1fr;
+            }
+            .enrolled-grid.list-view .enrolled-card {
+                flex-direction: column;
+            }
+            .enrolled-grid.list-view .enrolled-card-image {
+                width: 100%;
+                height: 180px;
+            }
+            .filters-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .view-toggle {
+                margin-right: 0;
+                margin-top: 1rem;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .page-content {
+                padding: 1rem;
+            }
+            .top-header {
+                padding: 0.75rem 1rem;
+            }
+            .search-box {
+                display: none;
+            }
+            .page-title {
+                font-size: 1.5rem;
+            }
+            .page-header-enhanced {
+                padding: 1.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card-value {
+                font-size: 1.5rem;
+            }
+            .enrolled-card-content {
+                padding: 1.25rem;
+            }
+            .breadcrumb {
+                font-size: 0.75rem;
+            }
+            .enrolled-card-actions {
+                flex-direction: column;
+            }
+            .enrolled-card-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo" data-page="dashboard">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">کلاس<span>یار</span></div>
+                </div>
+            </div>
+            
+            <div class="sidebar-profile">
+                <div class="profile-avatar-container">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-status"></div>
+                </div>
+                <div class="profile-name">محمد رضایی</div>
+                <div class="profile-role">کاربر عادی</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">منوی اصلی</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="dashboard">
+                                <i class="fas fa-home"></i>
+                                <span>داشبورد</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="profile">
+                                <i class="fas fa-user"></i>
+                                <span>پروفایل کاربری</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="favorites">
+                                <i class="fas fa-heart"></i>
+                                <span>کلاس‌های مورد علاقه</span>
+                                <span class="nav-badge">12</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link active" data-page="enrolled">
+                                <i class="fas fa-check-circle"></i>
+                                <span>کلاس‌های ثبت نام شده</span>
+                                <span class="nav-badge">5</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">تنظیمات</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="settings">
+                                <i class="fas fa-cog"></i>
+                                <span>تنظیمات حساب</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="notifications">
+                                <i class="fas fa-bell"></i>
+                                <span>اعلان‌ها</span>
+                                <span class="nav-badge">3</span>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link" data-page="help">
+                                <i class="fas fa-question-circle"></i>
+                                <span>راهنما و پشتیبانی</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>خروج از حساب</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-right">
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="جستجوی کلاس، استاد یا دسته‌بندی..." id="searchInput">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                
+                <div class="header-left">
+                    <button class="header-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="header-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">5</span>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header-enhanced">
+                    <div class="page-header-content">
+                        <h1 class="page-title">
+                            <i class="fas fa-check-circle"></i>
+                            کلاس‌های ثبت نام شده
+                        </h1>
+                        <p class="page-header-subtitle">مدیریت و پیگیری کلاس‌هایی که در آنها ثبت نام کرده‌اید</p>
+                        <div class="breadcrumb">
+                            <span class="breadcrumb-item" data-page="dashboard">
+                                <i class="fas fa-home"></i> خانه
+                            </span>
+                            <i class="fas fa-chevron-left"></i>
+                            <span>کلاس‌های ثبت نام شده</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">5</div>
+                        <div class="stat-card-label">کلاس فعال</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-check-double"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">12</div>
+                        <div class="stat-card-label">جلسه گذرانده</div>
+                    </div>
+                    
+                    <div class="stat-card orange">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">48</div>
+                        <div class="stat-card-label">ساعت آموزش</div>
+                    </div>
+                    
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card-value">2</div>
+                        <div class="stat-card-label">گواهینامه دریافتی</div>
+                    </div>
+                </div>
+
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label class="filter-label">وضعیت:</label>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="all">همه</option>
+                            <option value="active">در حال برگزاری</option>
+                            <option value="upcoming">در انتظار شروع</option>
+                            <option value="completed">تکمیل شده</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">مرتب‌سازی:</label>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="recent">جدیدترین</option>
+                            <option value="progress">بیشترین پیشرفت</option>
+                            <option value="upcoming">نزدیک‌ترین جلسه</option>
+                        </select>
+                    </div>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" title="نمایش شبکه‌ای">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" title="نمایش لیستی">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enrolled Classes Grid -->
+                <div class="enrolled-grid" id="enrolledGrid">
+                    <!-- Enrolled Card 1 - Active -->
+                    <div class="enrolled-card" data-status="active">
+                        <div class="enrolled-card-image">
+                            <i class="fas fa-code"></i>
+                            <span class="enrolled-card-badge">فناوری</span>
+                            <span class="enrolled-card-status active">
+                                <i class="fas fa-circle"></i> در حال برگزاری
+                            </span>
+                        </div>
+                        <div class="enrolled-card-content">
+                            <h3 class="enrolled-card-title">برنامه‌نویسی پایتون از صفر تا صد</h3>
+                            <div class="enrolled-card-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>استاد کریمی</span>
+                            </div>
+                            
+                            <div class="enrolled-card-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">پیشرفت دوره</span>
+                                    <span class="progress-value">65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>۱۳ از ۲۰ جلسه</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>چهارشنبه‌ها ۱۶:۰۰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="next-session">
+                                <div class="next-session-label">جلسه بعدی</div>
+                                <div class="next-session-time">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    چهارشنبه ۱۵ آذر - ساعت ۱۶:۰۰
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-actions">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-play"></i>
+                                    ورود به کلاس
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i>
+                                    جزئیات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enrolled Card 2 - Active -->
+                    <div class="enrolled-card" data-status="active">
+                        <div class="enrolled-card-image" style="background: linear-gradient(135deg, #10B981, #059669);">
+                            <i class="fas fa-dumbbell"></i>
+                            <span class="enrolled-card-badge">ورزشی</span>
+                            <span class="enrolled-card-status active">
+                                <i class="fas fa-circle"></i> در حال برگزاری
+                            </span>
+                        </div>
+                        <div class="enrolled-card-content">
+                            <h3 class="enrolled-card-title">یوگا و مدیتیشن برای مبتدیان</h3>
+                            <div class="enrolled-card-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>استاد محمدی</span>
+                            </div>
+                            
+                            <div class="enrolled-card-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">پیشرفت دوره</span>
+                                    <span class="progress-value">40%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>۵ از ۱۲ جلسه</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>سه‌شنبه‌ها ۸:۰۰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="next-session">
+                                <div class="next-session-label">جلسه بعدی</div>
+                                <div class="next-session-time">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    سه‌شنبه ۱۴ آذر - ساعت ۸:۰۰
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-actions">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-play"></i>
+                                    ورود به کلاس
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i>
+                                    جزئیات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enrolled Card 3 - Upcoming -->
+                    <div class="enrolled-card" data-status="upcoming">
+                        <div class="enrolled-card-image" style="background: linear-gradient(135deg, #F59E0B, #D97706);">
+                            <i class="fas fa-language"></i>
+                            <span class="enrolled-card-badge">زبان</span>
+                            <span class="enrolled-card-status upcoming">
+                                <i class="fas fa-hourglass-half"></i> در انتظار شروع
+                            </span>
+                        </div>
+                        <div class="enrolled-card-content">
+                            <h3 class="enrolled-card-title">زبان انگلیسی مکالمه پیشرفته</h3>
+                            <div class="enrolled-card-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>استاد علوی</span>
+                            </div>
+                            
+                            <div class="enrolled-card-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">پیشرفت دوره</span>
+                                    <span class="progress-value">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>۰ از ۱۸ جلسه</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>شنبه‌ها ۱۸:۰۰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="next-session">
+                                <div class="next-session-label">شروع دوره</div>
+                                <div class="next-session-time">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    شنبه ۲۰ آذر - ساعت ۱۸:۰۰
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-actions">
+                                <button class="btn btn-warning">
+                                    <i class="fas fa-bell"></i>
+                                    یادآوری
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i>
+                                    جزئیات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enrolled Card 4 - Completed -->
+                    <div class="enrolled-card" data-status="completed">
+                        <div class="enrolled-card-image" style="background: linear-gradient(135deg, #8B5CF6, #7C3AED);">
+                            <i class="fas fa-palette"></i>
+                            <span class="enrolled-card-badge">هنری</span>
+                            <span class="enrolled-card-status completed">
+                                <i class="fas fa-check-circle"></i> تکمیل شده
+                            </span>
+                        </div>
+                        <div class="enrolled-card-content">
+                            <h3 class="enrolled-card-title">کلاس نقاشی مقدماتی</h3>
+                            <div class="enrolled-card-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>استاد احمدی</span>
+                            </div>
+                            
+                            <div class="enrolled-card-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">پیشرفت دوره</span>
+                                    <span class="progress-value">100%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill completed" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>۱۶ از ۱۶ جلسه</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-star" style="color: var(--orange-500);"></i>
+                                    <span>امتیاز: ۴.۸</span>
+                                </div>
+                            </div>
+                            
+                            <div class="next-session" style="background: var(--success-light);">
+                                <div class="next-session-label" style="color: var(--success);">گواهینامه</div>
+                                <div class="next-session-time">
+                                    <i class="fas fa-certificate" style="color: var(--success);"></i>
+                                    گواهینامه صادر شده است
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-actions">
+                                <button class="btn btn-success">
+                                    <i class="fas fa-download"></i>
+                                    دریافت گواهینامه
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-redo"></i>
+                                    مرور مجدد
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enrolled Card 5 - Active -->
+                    <div class="enrolled-card" data-status="active">
+                        <div class="enrolled-card-image" style="background: linear-gradient(135deg, #EC4899, #DB2777);">
+                            <i class="fas fa-music"></i>
+                            <span class="enrolled-card-badge">هنری</span>
+                            <span class="enrolled-card-status active">
+                                <i class="fas fa-circle"></i> در حال برگزاری
+                            </span>
+                        </div>
+                        <div class="enrolled-card-content">
+                            <h3 class="enrolled-card-title">آموزش پیانو کلاسیک</h3>
+                            <div class="enrolled-card-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>استاد کاظمی</span>
+                            </div>
+                            
+                            <div class="enrolled-card-progress">
+                                <div class="progress-header">
+                                    <span class="progress-label">پیشرفت دوره</span>
+                                    <span class="progress-value">25%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-info">
+                                <div class="info-item">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <span>۵ از ۲۲ جلسه</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>پنجشنبه‌ها ۱۴:۰۰</span>
+                                </div>
+                            </div>
+                            
+                            <div class="next-session">
+                                <div class="next-session-label">جلسه بعدی</div>
+                                <div class="next-session-time">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    پنجشنبه ۱۶ آذر - ساعت ۱۴:۰۰
+                                </div>
+                            </div>
+                            
+                            <div class="enrolled-card-actions">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-play"></i>
+                                    ورود به کلاس
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-info-circle"></i>
+                                    جزئیات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Navigation System
+        document.querySelectorAll('[data-page]').forEach(function(element) {
+            element.addEventListener('click', function() {
+                const page = this.getAttribute('data-page');
+                window.location.href = page + '.html';
+            });
+        });
+
+        // Mobile sidebar toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('open');
+            });
+        }
+        
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+
+        // View Toggle
+        const viewButtons = document.querySelectorAll('.view-btn');
+        const enrolledGrid = document.getElementById('enrolledGrid');
+        
+        viewButtons.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const view = this.getAttribute('data-view');
+                
+                viewButtons.forEach(function(b) {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                if (view === 'list') {
+                    enrolledGrid.classList.add('list-view');
+                } else {
+                    enrolledGrid.classList.remove('list-view');
+                }
+                
+                localStorage.setItem('enrolledView', view);
+            });
+        });
+
+        // Load saved view
+        const savedView = localStorage.getItem('enrolledView');
+        if (savedView === 'list') {
+            enrolledGrid.classList.add('list-view');
+            document.querySelector('[data-view="list"]').classList.add('active');
+            document.querySelector('[data-view="grid"]').classList.remove('active');
+        }
+
+        // Status Filter
+        const statusFilter = document.getElementById('statusFilter');
+        
+        statusFilter.addEventListener('change', function() {
+            const selectedStatus = this.value;
+            const cards = document.querySelectorAll('.enrolled-card');
+            
+            cards.forEach(function(card) {
+                const cardStatus = card.getAttribute('data-status');
+                
+                if (selectedStatus === 'all' || cardStatus === selectedStatus) {
+                    card.style.display = '';
+                    setTimeout(function() {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.9)';
+                    setTimeout(function() {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        // Sort Filter
+        const sortFilter = document.getElementById('sortFilter');
+        
+        sortFilter.addEventListener('change', function() {
+            const sortType = this.value;
+            const cardsArray = Array.from(document.querySelectorAll('.enrolled-card'));
+            
+            cardsArray.sort(function(a, b) {
+                if (sortType === 'progress') {
+                    const progressA = parseInt(a.querySelector('.progress-value').textContent);
+                    const progressB = parseInt(b.querySelector('.progress-value').textContent);
+                    return progressB - progressA;
+                }
+                return 0;
+            });
+            
+            cardsArray.forEach(function(card, index) {
+                enrolledGrid.appendChild(card);
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(function() {
+                    card.style.transition = 'all 0.3s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        
+        if (searchInput) {
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                clearTimeout(searchTimeout);
+                
+                searchTimeout = setTimeout(function() {
+                    const cards = document.querySelectorAll('.enrolled-card');
+                    
+                    cards.forEach(function(card) {
+                        const title = card.querySelector('.enrolled-card-title').textContent.toLowerCase();
+                        const instructor = card.querySelector('.enrolled-card-instructor span').textContent.toLowerCase();
+                        
+                        if (title.includes(searchTerm) || instructor.includes(searchTerm)) {
+                            card.style.display = '';
+                            setTimeout(function() {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.9)';
+                            setTimeout(function() {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                }, 300);
+            });
+        }
+
+        // Button handlers
+        document.querySelectorAll('.btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                const text = this.textContent;
+                
+                if (text.includes('ورود به کلاس')) {
+                    e.preventDefault();
+                    alert('در حال ورود به کلاس آنلاین...');
+                } else if (text.includes('جزئیات')) {
+                    e.preventDefault();
+                    alert('در حال نمایش جزئیات کلاس...');
+                } else if (text.includes('گواهینامه')) {
+                    e.preventDefault();
+                    alert('در حال دانلود گواهینامه...');
+                } else if (text.includes('یادآوری')) {
+                    e.preventDefault();
+                    alert('یادآوری برای شروع کلاس تنظیم شد!');
+                } else if (text.includes('مرور')) {
+                    e.preventDefault();
+                    alert('در حال بارگذاری محتوای دوره...');
+                }
+            });
+        });
+
+        // Animate stats
+        function animateStats() {
+            const statValues = document.querySelectorAll('.stat-card-value');
+            
+            statValues.forEach(function(stat, index) {
+                const finalValue = parseInt(stat.textContent);
+                let currentValue = 0;
+                const increment = finalValue / 20;
+                
+                setTimeout(function() {
+                    const counter = setInterval(function() {
+                        currentValue += increment;
+                        if (currentValue >= finalValue) {
+                            stat.textContent = finalValue;
+                            clearInterval(counter);
+                        } else {
+                            stat.textContent = Math.floor(currentValue);
+                        }
+                    }, 50);
+                }, index * 150);
+            });
+        }
+
+        // Animate progress bars
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            progressBars.forEach(function(bar, index) {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                
+                setTimeout(function() {
+                    bar.style.transition = 'width 1s ease';
+                    bar.style.width = width;
+                }, 500 + (index * 200));
+            });
+        }
+
+        // Animate cards
+        function animateCards() {
+            const cards = document.querySelectorAll('.enrolled-card');
+            
+            cards.forEach(function(card, index) {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(function() {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        }
+
+        // Header buttons
+        document.querySelectorAll('.header-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(function() {
+                    btn.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+
+        // Responsive
+        function handleResize() {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('open');
+            }
+        }
+        
+        window.addEventListener('resize', handleResize);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            handleResize();
+            setTimeout(animateStats, 300);
+            setTimeout(animateProgressBars, 600);
+            setTimeout(animateCards, 900);
+        });
+
+        // Logout
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
+                alert('در حال خروج از سیستم...');
+            }
+        });
+    </script>
+</body>
+</html>
